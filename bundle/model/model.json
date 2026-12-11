@@ -1,0 +1,49 @@
+{
+  "format": "semantic-windowed-1",
+  "name": "LANCET Nano",
+  "version": "0.4.3",
+  "internalId": "lancet-round-19/A-19103 (r19x-A)",
+  "seed": 19103,
+  "kind": "codet5p-encoder-windowed",
+  "parameters": 110789762,
+  "base": {
+    "repo": "Salesforce/codet5p-220m",
+    "revision": "2b92f36e2782341a50551759fdba0dd15e821f99"
+  },
+  "initialization": "pinned upstream Salesforce/codet5p-220m weights (sha256 27d09f5323c322333d0d846d701e865f9663ee58b5aaf201092f0ca518d067f0); no LANCET checkpoint",
+  "onnx": "encoder-int8.onnx",
+  "input": {
+    "maxUtf8Bytes": 8192,
+    "maxWindowsPerForward": 8,
+    "overlapTokens": 64,
+    "pooling": "Mean and maximum of owned token representations across every overlapping window; learned projection initialized to mean pooling. No truncation; no shell execution.",
+    "shells": [
+      "bash",
+      "powershell",
+      "cmd"
+    ],
+    "windowTokens": 512
+  },
+  "supportedShells": [
+    "bash",
+    "powershell",
+    "cmd"
+  ],
+  "calibration": {
+    "scale": 0.501046180687904,
+    "bias": 0.8579191016201142,
+    "method": "positive-slope group/class-balanced Platt on INT8 risk logits; reported score only"
+  },
+  "reviewLogitThreshold": -3.4448594882714976,
+  "riskyLogitThreshold": 7.71649796562147,
+  "reviewThreshold": 0.2956467684116474,
+  "riskyThreshold": 0.991200665739696,
+  "bands": "risk logit >= riskyLogitThreshold: risky; >= reviewLogitThreshold: review; otherwise not_flagged",
+  "reviewThresholdRule": "the threshold maximizing the Triage formula (catch x min(1, 10% / safe interruption)) on held-out development calibration data, each command family counted once",
+  "riskyThresholdRule": "at most 1% of safe commands blocked in each held-out development population (rows and families)",
+  "askHead": "diagnostic only; never sets the band",
+  "hostedModelOutputsUsed": false,
+  "researchModelJsonSha256": "e3873481c47bf503c61dbc318a09ed5620ccd6ccbd5db5cdd36e3fb83ca400be",
+  "experimental": true,
+  "executionAuthorized": false
+}
